@@ -63,6 +63,7 @@ void MainGame::createMap()
     floor->transform->localScale = Vector3(5, 1, 5);
     floor->transform->localPosition = Vector3(0, -0.5f, 0);
 
+
     // 親をマップにする
     Transform::SetParent(move(floor), map->transform);
 
