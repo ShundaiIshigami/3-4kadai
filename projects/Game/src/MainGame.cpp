@@ -27,6 +27,8 @@ using namespace UniDx;
 
 void MainGame::createMap()
 {
+    
+
     // マテリアルの作成
     auto wallMat = std::make_shared<Material>();
     auto floorMat = std::make_shared<Material>();
@@ -80,6 +82,21 @@ void MainGame::createMap()
 
     // 親をマップにする
     Transform::SetParent(move(wall), map->transform);
+
+    
+
+    // コインオブジェクトを作成
+    auto coin = make_unique<GameObject>(u8"Coin",
+        SphereRenderer::create<VertexPT>(u8"resource/Albedo.hlsl", u8"resource/wall.png"),
+        make_unique<Rigidbody>(),
+        make_unique<SphereCollider>(Vector3(0, -0.1f, 0), 0.4f)
+    );
+    coin->transform->localPosition = Vector3(2, 1, 0);
+
+    Transform::SetParent(move(coin), map->transform);
+
+    
+
 
     mapObj = move(map);
 }
