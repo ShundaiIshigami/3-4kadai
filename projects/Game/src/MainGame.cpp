@@ -69,41 +69,84 @@ void MainGame::createMap()
     floor->transform->localPosition = Vector3(0, -0.5f, 0);
 
 
-    // 親をマップにする
-    Transform::SetParent(move(floor), map->transform);
+    // 親となるマップオブジェクト作成
+    auto map = make_unique<GameObject>();
 
-    // 壁
-    rb = make_unique<Rigidbody>();
-    rb->gravityScale = 0;
-    rb->mass = numeric_limits<float>::infinity();
-    auto wall = make_unique<GameObject>(u8"壁",
-        CubeRenderer::create<VertexPNT>(wallMat),
-        move(rb),
-        make_unique<AABBCollider>());
-    wall->transform->localScale = Vector3(5, 2, 1);
-    wall->transform->localPosition = Vector3(0, 0.5f, 3);
+    // 各ブロック作成（2重ループ）
+    for (int i = 0; i < MainMapData::getInstance()->getWidth(); i++)
+    {
+        for (int j = 0; j < MainMapData::getInstance()->getHeight(); j++)
+        {
+            // グリッド座標 (i, j) から 3D空間の表示位置 (xPos, zPos) を計算
+            // （マップの中心が原点 (0, 0) に来るようにオフセット計算しています）
+            float xPos = i * 2 - float(MainMapData::getInstance()->getWidth() / 2) * 2;
+            float zPos = j * -2 + float(MainMapData::getInstance()->getHeight() / 2) * 2;
 
-    // 親をマップにする
-    Transform::SetParent(move(wall), map->transform);
+            // 文字に応じてオブジェクトを動的生成
+            switch (MainMapData::getInstance()->getData(i, j))
+            {
+            case '#': // 壁の場合
+            {
+                auto rb = make_unique<Rigidbody>();
+                rb->gravityScale = 0;
+                rb->mass = numeric_limits<float>::infinity();
 
-    
+                auto wall = make_unique<GameObject>(u8"壁",
+                    CubeRenderer::create<VertexPNT>(wallMat),
+                    move(rb),
+                    make_unique<AABBCollider>());
 
-    // コインオブジェクトを作成
-    auto coin = make_unique<GameObject>(u8"Coin",
-        SphereRenderer::create<VertexPT>(u8"resource/Albedo.hlsl", u8"resource/wall.png"),
-        make_unique<Rigidbody>(),
-        make_unique<SphereCollider>(Vector3(0, -0.1f, 0), 0.4f)
-    );
-    coin->transform->localPosition = Vector3(2, 1, 0);
+                wall->transform->localScale = Vector3(2, 2, 2);
+                wall->transform->localPosition = Vector3(xPos, 0, zPos);
 
-    Transform::SetParent(move(coin), map->transform);
+                Transform::SetParent(move(wall), map->transform);
+            }
+            break;
 
-    
+            case 'C': // コインの場合
+            {
+                auto coin = make_unique<GameObject>(u8"Coin",
+                    make_unique<GltfModel>(),
+                    make_unique<Rigidbody>(),
+                    make_unique<SphereCollider>(Vector3(0, -0.1f, 0), 0.4f)
+                );
 
+                auto model = coin->GetComponent<GltfModel>(true);
+                model->Load<VertexPN>(u8"resource/coin.glb", coinMat);
+
+                coin->transform->localPosition = Vector3(xPos, -0.5f, zPos);
+                coin->transform->localScale = Vector3(3, 3, 3);
+
+                Transform::SetParent(move(coin), map->transform);
+            }
+            break;
+
+            default:
+                break;
+            }
+
+            // 床の自動生成（一定間隔で床を敷く）
+            if (i % 2 == 0 && j % 2 == 0)
+            {
+                auto rb = make_unique<Rigidbody>();
+                rb->gravityScale = 0;
+                rb->mass = numeric_limits<float>::infinity();
+
+                auto floor = make_unique<GameObject>(u8"床",
+                    CubeRenderer::create<VertexPNT>(floorMat),
+                    move(rb),
+                    make_unique<AABBCollider>());
+
+                floor->transform->localScale = Vector3(4, 1, 4);
+                floor->transform->localPosition = Vector3(xPos + 1.0f, -1.5f, zPos - 1.0f);
+
+                Transform::SetParent(move(floor), map->transform);
+            }
+        }
+    }
 
     mapObj = move(map);
 }
-
 
 unique_ptr<UniDx::Scene> MainGame::CreateScene()
 {

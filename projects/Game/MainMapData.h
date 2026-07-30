@@ -4,11 +4,11 @@
 #include <string>
 #include <vector>
 
-class MapData
+class MainMapData
 {
 public:
-	static void create() { _instance = std::make_unique<MapData>(); }
-	static MapData* getInstance() { return _instance.get(); }
+	static void create() { _instance = std::make_unique<MainMapData>(); }
+	static MainMapData* getInstance() { return _instance.get(); }
 
 	char getData(int x, int y) const;
 	size_t getHeight() const;
@@ -16,7 +16,7 @@ public:
 	bool load(std::u8string_view filename);
 
 protected:
-	static inline std::unique_ptr<MapData> _instance;
+	static inline std::unique_ptr<MainMapData> _instance;
 
 	std::vector< std::string > data;
 };

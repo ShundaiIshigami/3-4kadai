@@ -3,22 +3,22 @@
 #include <fstream>
 
 
-char MapData::getData(int x, int y) const
+char MainMapData::getData(int x, int y) const
 {
     return data[y][x];
 }
 
-size_t MapData::getHeight() const
+size_t MainMapData::getHeight() const
 {
     return data.size();
 }
 
-size_t MapData::getWidth() const
+size_t MainMapData::getWidth() const
 {
     return data[0].size();
 }
 
-bool MapData::load(std::u8string_view filename)
+bool MainMapData::load(std::u8string_view filename)
 {
     std::ifstream file(reinterpret_cast<const char*>(filename.data()));
     if (!file) {
