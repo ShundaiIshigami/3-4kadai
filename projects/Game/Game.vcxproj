@@ -225,10 +225,12 @@
     <ClInclude Include="include\main.h" />
     <ClInclude Include="include\MainGame.h" />
     <ClInclude Include="include\Player.h" />
+    <ClInclude Include="MainMapData.h" />
     <ClInclude Include="Resource.h" />
     <ClInclude Include="targetver.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="MainMapData.cpp" />
     <ClCompile Include="src\CameraController.cpp" />
     <ClCompile Include="src\CreateDefaultScene.cpp" />
     <ClCompile Include="src\LightController.cpp" />

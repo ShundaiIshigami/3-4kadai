@@ -15,6 +15,9 @@
 
 #include "CameraController.h"
 #include "Player.h"
+
+#include "MainMapData.h"
+
 #include "LightController.h"
 
 #include <thread>
