@@ -30,7 +30,9 @@ using namespace UniDx;
 
 void MainGame::createMap()
 {
-    
+    // マップデータ作成
+    MainMapData::create();
+    MainMapData::getInstance()->load(u8"resource/map_data.txt");
 
     // マテリアルの作成
     auto wallMat = std::make_shared<Material>();
@@ -54,8 +56,7 @@ void MainGame::createMap()
     wallTex->Load(u8"resource/wall.png");
     wallMat->AddTexture(std::move(wallTex));
 
-    // マップ作成
-    auto map = make_unique<GameObject>();
+    
 
     // 床
     auto rb = make_unique<Rigidbody>();

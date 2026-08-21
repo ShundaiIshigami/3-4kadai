@@ -16,7 +16,7 @@ namespace
 {
     const StringId CoinName = StringId::intern("Coin");
 
-    const float jumpSpeed = 6.0f;
+    const float jumpSpeed = 60.0f;
 }
 
 
@@ -60,6 +60,7 @@ void Player::Update()
     {
         cont.z = 0.0f;
     }
+    
     cont = cont.normalized();
 
     // カメラ方向を考慮して速度ベクトルを計算
